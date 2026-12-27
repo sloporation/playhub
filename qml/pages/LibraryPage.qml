@@ -8,6 +8,8 @@ FocusScope {
     id: root
 
     signal gameRequested(string gameId)
+    signal addGameRequested()
+    signal addLauncherRequested()
 
     GridView {
         id: grid
@@ -15,9 +17,13 @@ FocusScope {
         readonly property int gap: 20
         readonly property int columns: Math.max(2, Math.floor(width / 190))
 
-        anchors.fill: parent
+        anchors.top: parent.top
+        anchors.bottom: bottomBar.top
+        anchors.left: parent.left
+        anchors.right: parent.right
         anchors.leftMargin: Theme.pageMargin
         anchors.rightMargin: Theme.pageMargin - gap
+        clip: true
         focus: true
         keyNavigationEnabled: true
         boundsBehavior: Flickable.StopAtBounds
@@ -33,7 +39,7 @@ FocusScope {
             width: grid.width - grid.gap
             spacing: 0
 
-            // The banner only shows on "All games", so the header changes
+            // The banner only shows when nothing is filtered, so the header changes
             // height with the filter. Without this the banner reappears
             // above the visible area.
             onHeightChanged: Qt.callLater(grid.positionViewAtBeginning)
@@ -122,8 +128,7 @@ FocusScope {
 
                 Text {
                     Layout.fillWidth: true
-                    text: LibraryFilter.sourceId === "" ? "All games"
-                                                        : GameLibrary.sourceName(LibraryFilter.sourceId)
+                    text: "Games"
                     color: Theme.text
                     font.family: Theme.displayFont
                     font.pixelSize: 30
@@ -160,54 +165,18 @@ FocusScope {
                     }
                 }
 
-                ComboBox {
-                    id: sort
-                    implicitHeight: 40
+                AppComboBox {
+                    implicitWidth: 140
+                    textRole: "name"
+                    valueRole: "sourceId"
+                    model: [{ sourceId: "", name: "All sources" }].concat(GameLibrary.sources)
+                    onActivated: LibraryFilter.sourceId = currentValue
+                }
+
+                AppComboBox {
                     implicitWidth: 160
                     model: ["Recently played", "Title", "Most played"]
-                    font.pixelSize: 15
                     onActivated: index => LibraryFilter.sortBy = index
-                    background: Rectangle {
-                        radius: Theme.radius
-                        color: sort.hovered ? Theme.surfaceHover : Theme.surface
-                        border.width: sort.visualFocus ? 2 : 1
-                        border.color: sort.visualFocus ? Theme.accent : Theme.line
-                    }
-                    contentItem: Text {
-                        leftPadding: 12
-                        text: sort.displayText
-                        color: Theme.text
-                        font: sort.font
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                    indicator: Image {
-                        x: sort.width - width - 10
-                        anchors.verticalCenter: parent.verticalCenter
-                        source: Theme.icon("back")
-                        sourceSize: Qt.size(32, 32)
-                        width: 16
-                        height: 16
-                        rotation: -90
-                        opacity: 0.65
-                    }
-                    delegate: ItemDelegate {
-                        id: option
-                        required property string modelData
-                        required property int index
-                        width: sort.width
-                        height: 38
-                        highlighted: sort.highlightedIndex === index
-                        background: Rectangle {
-                            color: option.highlighted ? Theme.surfaceHover : Theme.surface
-                        }
-                        contentItem: Text {
-                            leftPadding: 4
-                            text: option.modelData
-                            color: Theme.text
-                            font.pixelSize: 15
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                    }
                 }
 
                 AppField {
@@ -249,6 +218,26 @@ FocusScope {
                 font.pixelSize: 16
                 textFormat: Text.PlainText
             }
+        }
+    }
+
+    BottomBar {
+        id: bottomBar
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+
+        AppButton {
+            quiet: true
+            iconName: "plus"
+            text: "Add a custom game"
+            onClicked: root.addGameRequested()
+        }
+        AppButton {
+            quiet: true
+            iconName: "plus"
+            text: "Add a launcher"
+            onClicked: root.addLauncherRequested()
         }
     }
 }

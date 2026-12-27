@@ -33,20 +33,23 @@ qt_add_qml_module(playhub
         qml/Main.qml
         qml/Theme.qml
         qml/components/AddCustomGameDialog.qml
+        qml/components/AddLauncherDialog.qml
         qml/components/AddShopfrontDialog.qml
         qml/components/AppButton.qml
         qml/components/AppDialog.qml
+        qml/components/AppComboBox.qml
         qml/components/AppField.qml
+        qml/components/BottomBar.qml
         qml/components/GameCover.qml
         qml/components/InfoRow.qml
         qml/components/PlayButton.qml
         qml/components/ProductCard.qml
-        qml/components/SideBar.qml
-        qml/components/SideBarItem.qml
         qml/components/Toast.qml
+        qml/components/TopBar.qml
         qml/pages/GamePage.qml
         qml/pages/LibraryPage.qml
-        qml/pages/ShopPage.qml
+        qml/pages/SettingsPage.qml
+        qml/pages/StorePage.qml
     RESOURCES ${PLAYHUB_ASSETS}
 )
 

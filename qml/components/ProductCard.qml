@@ -51,27 +51,36 @@ Rectangle {
             font.pixelSize: 14
             elide: Text.ElideRight
         }
+        Text {
+            Layout.fillWidth: true
+            text: root.product.shops.length > 1
+                  ? "Cheapest at " + root.product.shops[0] + ", sold by " + root.product.shops.length + " shops"
+                  : "Sold by " + root.product.shops[0]
+            color: Theme.textMuted
+            font.pixelSize: 13
+            elide: Text.ElideRight
+        }
         RowLayout {
             Layout.fillWidth: true
             Layout.topMargin: 8
             spacing: 8
 
             Text {
-                text: root.product.price
+                text: Theme.price(root.product.price)
                 color: Theme.text
                 font.pixelSize: 17
                 font.weight: Font.DemiBold
             }
             Text {
                 Layout.fillWidth: true
-                text: root.product.previousPrice ?? ""
+                text: root.product.previousPrice ? Theme.price(root.product.previousPrice) : ""
                 color: Theme.textMuted
                 font.pixelSize: 14
                 font.strikeout: true
             }
             AppButton {
                 implicitHeight: 36
-                text: root.owned ? "In your library" : root.product.price === "Free" ? "Get" : "Buy"
+                text: root.owned ? "In your library" : root.product.price === 0 ? "Get" : "Buy"
                 enabled: !root.owned
                 onClicked: root.buyRequested()
             }

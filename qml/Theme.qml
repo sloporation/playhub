@@ -3,7 +3,7 @@ import QtQuick
 
 QtObject {
     readonly property color background: "#101819"
-    readonly property color sidebar: "#0B1112"
+    readonly property color bar: "#0B1112"
     readonly property color surface: "#1A2526"
     readonly property color surfaceHover: "#243233"
     readonly property color line: "#2B3A3B"
@@ -22,6 +22,10 @@ QtObject {
     function art(name: string): string { return assets + "art/" + name + ".svg" }
     function logo(name: string): string { return assets + "logos/" + name + ".svg" }
     function icon(name: string): string { return assets + "icons/" + name + ".svg" }
+
+    function price(amount: real): string {
+        return amount === 0 ? "Free" : "£" + amount.toFixed(2)
+    }
 
     function playTime(minutes: int): string {
         if (minutes === 0)

@@ -4,11 +4,13 @@ import QtQuick.Layouts
 import Playhub
 
 // Shared frame for dialogs: a title, the form, then Cancel and one action.
+// Leave actionText empty for a dialog that only closes.
 Dialog {
     id: root
 
     property string actionText: "Add"
     property bool canSubmit: true
+    property string cancelText: "Cancel"
 
     signal submitted()
 
@@ -42,10 +44,12 @@ Dialog {
         Item { Layout.fillWidth: true }
         AppButton {
             Layout.bottomMargin: 24
-            text: "Cancel"
+            Layout.rightMargin: root.actionText === "" ? 24 : 0
+            text: root.cancelText
             onClicked: root.close()
         }
         AppButton {
+            visible: root.actionText !== ""
             Layout.rightMargin: 24
             Layout.bottomMargin: 24
             text: root.actionText

@@ -7,21 +7,23 @@ import Playhub.Backend
 Item {
     id: root
 
-    property var shop: null
-    readonly property var products: shop?.products ?? []
+    readonly property var products: ShopCatalog.products
     readonly property var featured: products.length > 0 ? products[0] : null
 
     signal message(string text)
-
-    onShopChanged: page.contentY = 0
+    signal addShopRequested()
 
     function buy(product) {
-        message("Buying isn't connected in this mockup, so " + product.title + " stays in the shop.")
+        message("Buying isn't connected in this mockup, so " + product.title + " stays in the store.")
     }
 
     Flickable {
         id: page
-        anchors.fill: parent
+        anchors.top: parent.top
+        anchors.bottom: bottomBar.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        clip: true
         contentHeight: content.implicitHeight + Theme.pageMargin * 2
         boundsBehavior: Flickable.StopAtBounds
         ScrollBar.vertical: ScrollBar {}
@@ -33,33 +35,10 @@ Item {
             width: page.width - Theme.pageMargin * 2
             spacing: 20
 
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 14
-
-                Text {
-                    text: root.shop?.name ?? ""
-                    color: Theme.text
-                    font.family: Theme.displayFont
-                    font.pixelSize: 36
-                    font.weight: Font.DemiBold
-                    textFormat: Text.PlainText
-                }
-                Text {
-                    Layout.fillWidth: true
-                    Layout.alignment: Qt.AlignBaseline
-                    text: root.shop?.url ?? ""
-                    color: Theme.textMuted
-                    font.pixelSize: 14
-                    elide: Text.ElideRight
-                    textFormat: Text.PlainText
-                }
-            }
-
             Text {
                 visible: root.products.length === 0
                 Layout.fillWidth: true
-                text: "This shopfront is in your sidebar, but the mockup doesn't connect to real addresses, so there is nothing to show."
+                text: "Nothing on sale yet. Add a shopfront to fill the store."
                 color: Theme.textMuted
                 font.pixelSize: 16
                 wrapMode: Text.WordWrap
@@ -109,6 +88,11 @@ Item {
                         lineHeight: 1.3
                         wrapMode: Text.WordWrap
                     }
+                    Text {
+                        text: "Sold by " + (root.featured?.shops.join(" and ") ?? "")
+                        color: Theme.textMuted
+                        font.pixelSize: 14
+                    }
                     AppButton {
                         readonly property bool owned: root.featured !== null
                                                       && GameLibrary.ownsTitle(root.featured.title)
@@ -118,7 +102,7 @@ Item {
                         font.pixelSize: 17
                         primary: !owned
                         enabled: !owned
-                        text: owned ? "In your library" : "Buy for " + (root.featured?.price ?? "")
+                        text: owned ? "In your library" : "Buy for " + Theme.price(root.featured?.price ?? 0)
                         onClicked: root.buy(root.featured)
                     }
                 }
@@ -144,6 +128,20 @@ Item {
                     }
                 }
             }
+        }
+    }
+
+    BottomBar {
+        id: bottomBar
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+
+        AppButton {
+            quiet: true
+            iconName: "plus"
+            text: "Add a shopfront"
+            onClicked: root.addShopRequested()
         }
     }
 }

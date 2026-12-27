@@ -25,9 +25,9 @@ cmake --build build
 | --- | --- |
 | `src/core` | `GameSource`, the interface each launcher implements; `GameLibrary`, which merges them into one list; `LibraryFilter`, for search and sorting |
 | `src/sources` | The launchers. Steam uses `MockGameSource` for now, and `CustomGameSource` adds user-defined games on top of it |
-| `src/shop` | `ShopCatalog`, the shopfronts the user has added |
+| `src/shop` | `ShopCatalog`, which merges the shopfronts the user has added into one store |
 | `qml` | The interface: `pages` for screens, `components` for shared parts, `Theme.qml` for colours and fonts |
 | `mock` | The sample games and shopfronts |
 | `assets` | Artwork, icons and the Barlow font (SIL Open Font License, see `assets/fonts/OFL.txt`) |
 
-To add a launcher, write a `GameSource` for it and register it in `src/main.cpp`. It then shows up in the sidebar and library.
+To add a launcher, write a `GameSource` for it and register it in `src/main.cpp`. It then shows up in the library and settings.

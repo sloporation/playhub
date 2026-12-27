@@ -6,6 +6,7 @@ Button {
     id: root
 
     property bool primary: false
+    property bool quiet: false // no box until hovered, for bars
     property string iconName
 
     implicitHeight: 42
@@ -20,8 +21,9 @@ Button {
     background: Rectangle {
         radius: Theme.radius
         color: root.primary ? (root.hovered ? Theme.accentHover : Theme.accent)
-                            : (root.hovered ? Theme.surfaceHover : Theme.surface)
-        border.width: root.visualFocus ? 2 : root.primary ? 0 : 1
+                            : root.hovered ? Theme.surfaceHover
+             : root.quiet ? "transparent" : Theme.surface
+        border.width: root.visualFocus ? 2 : root.primary || root.quiet ? 0 : 1
         border.color: root.visualFocus ? Theme.text : Theme.line
     }
 

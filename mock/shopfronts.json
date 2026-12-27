@@ -7,38 +7,38 @@
         "title": "Night Ferry",
         "blurb": "Eight passengers, one crossing, and a cabin nobody booked. A mystery that ends when the boat docks.",
         "artwork": "night-ferry",
-        "price": "£14.99"
+        "price": 14.99
       },
       {
         "title": "Paper Kingdoms",
         "blurb": "Fold castles, start wars.",
         "artwork": "paper-kingdoms",
-        "price": "£19.99"
+        "price": 19.99
       },
       {
         "title": "Low Sun",
         "blurb": "A western told in one long evening.",
         "artwork": "low-sun",
-        "price": "£11.99",
-        "previousPrice": "£17.99"
+        "price": 11.99,
+        "previousPrice": 17.99
       },
       {
         "title": "Orbit Farm",
         "blurb": "Farming on a very small moon.",
         "artwork": "orbit-farm",
-        "price": "£12.49"
+        "price": 12.49
       },
       {
         "title": "Glasshouse",
         "blurb": "Grow rare plants that grow back.",
         "artwork": "glasshouse",
-        "price": "£8.99"
+        "price": 8.99
       },
       {
         "title": "Mossgrove",
         "blurb": "A slow village game under large mushrooms.",
         "artwork": "mossgrove",
-        "price": "£15.99"
+        "price": 15.99
       }
     ]
   },
@@ -50,19 +50,25 @@
         "title": "Starlance '97",
         "blurb": "The 1997 arcade shooter, patched to run on a modern desktop and otherwise left alone.",
         "artwork": "starlance-97",
-        "price": "£4.99"
+        "price": 4.99
       },
       {
         "title": "Block Yard",
         "blurb": "Falling blocks, no ads.",
         "artwork": "block-yard",
-        "price": "Free"
+        "price": 0
       },
       {
         "title": "Nine Floors Down",
         "blurb": "Each floor is smaller than the last.",
         "artwork": "nine-floors-down",
-        "price": "£6.99"
+        "price": 6.99
+      },
+      {
+        "title": "Glasshouse",
+        "blurb": "Grow rare plants that grow back.",
+        "artwork": "glasshouse",
+        "price": 7.49
       }
     ]
   }

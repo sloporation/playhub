@@ -6,7 +6,7 @@ import Playhub.Backend
 AppDialog {
     id: root
 
-    signal shopAdded(int index)
+    signal shopAdded()
 
     property bool invalid: false
 
@@ -20,12 +20,11 @@ AppDialog {
         urlField.forceActiveFocus()
     }
     onSubmitted: {
-        const index = ShopCatalog.addShopfront(urlField.text)
-        invalid = index < 0
+        invalid = !ShopCatalog.addShopfront(urlField.text)
         if (invalid)
             return
         close()
-        shopAdded(index)
+        shopAdded()
     }
 
     contentItem: ColumnLayout {
@@ -33,7 +32,7 @@ AppDialog {
 
         Text {
             Layout.fillWidth: true
-            text: "Anyone can run a shopfront. Paste its web address and it appears in your sidebar."
+            text: "Anyone can run a shopfront. Paste its web address and its games appear in your store."
             color: Theme.textMuted
             font.pixelSize: 15
             wrapMode: Text.WordWrap

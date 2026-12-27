@@ -2,29 +2,33 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Playhub
-import Playhub.Backend
 
 ApplicationWindow {
     id: window
 
-    // Which screen is showing: "library", "game" or "shop".
-    property string view: "library"
-    property string openGameId
-    property int openShop: 0
+    readonly property var tabs: [
+        { key: "store", name: "Store" },
+        { key: "library", name: "Library" },
+        { key: "settings", name: "Settings" }
+    ]
+    property string tab: "library"
+    property string openGameId // a game's page, inside the library tab
 
-    function showLibrary(sourceId) {
-        LibraryFilter.sourceId = sourceId
-        view = "library"
+    function showTab(key) {
+        tab = key
+        openGameId = ""
+    }
+
+    // Moves left or right through the tabs. A controller's LB and RB would
+    // call this too.
+    function stepTab(step) {
+        const index = tabs.findIndex(entry => entry.key === tab)
+        showTab(tabs[(index + step + tabs.length) % tabs.length].key)
     }
 
     function showGame(gameId) {
+        tab = "library"
         openGameId = gameId
-        view = "game"
-    }
-
-    function showShop(index) {
-        openShop = index
-        view = "shop"
     }
 
     width: 1280
@@ -35,50 +39,56 @@ ApplicationWindow {
     title: "Playhub"
     color: Theme.background
 
-    RowLayout {
+    ColumnLayout {
         anchors.fill: parent
         spacing: 0
 
-        SideBar {
-            Layout.fillHeight: true
-            view: window.view
-            openShop: window.openShop
-            onLibraryRequested: sourceId => window.showLibrary(sourceId)
-            onShopRequested: index => window.showShop(index)
-            onAddGameRequested: addGameDialog.open()
-            onAddShopRequested: addShopDialog.open()
+        TopBar {
+            Layout.fillWidth: true
+            tabs: window.tabs
+            current: window.tab
+            onTabRequested: key => window.showTab(key)
         }
 
         Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
 
+            StorePage {
+                anchors.fill: parent
+                visible: window.tab === "store"
+                onMessage: text => toast.show(text)
+                onAddShopRequested: addShopDialog.open()
+            }
+
             LibraryPage {
                 anchors.fill: parent
-                visible: window.view === "library"
+                visible: window.tab === "library" && window.openGameId === ""
                 focus: visible
                 onGameRequested: gameId => window.showGame(gameId)
+                onAddGameRequested: addGameDialog.open()
+                onAddLauncherRequested: addLauncherDialog.open()
             }
 
             GamePage {
                 anchors.fill: parent
-                visible: window.view === "game"
+                visible: window.tab === "library" && window.openGameId !== ""
                 gameId: window.openGameId
-                onBackRequested: window.view = "library"
+                onBackRequested: window.openGameId = ""
             }
 
-            ShopPage {
+            SettingsPage {
                 anchors.fill: parent
-                visible: window.view === "shop"
-                shop: ShopCatalog.shopfronts[window.openShop] ?? null
-                onMessage: text => toast.show(text)
+                visible: window.tab === "settings"
+                onAddLauncherRequested: addLauncherDialog.open()
+                onAddShopRequested: addShopDialog.open()
             }
 
             Toast {
                 id: toast
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
-                anchors.bottomMargin: 28
+                anchors.bottomMargin: 78
             }
         }
     }
@@ -88,14 +98,24 @@ ApplicationWindow {
         onGameAdded: gameId => window.showGame(gameId)
     }
 
+    AddLauncherDialog { id: addLauncherDialog }
+
     AddShopfrontDialog {
         id: addShopDialog
-        onShopAdded: index => window.showShop(index)
+        onShopAdded: toast.show("Shopfront added. This mockup doesn't connect to it, so no games appear.")
     }
 
     Shortcut {
         sequences: ["Escape", StandardKey.Back]
-        enabled: window.view === "game"
-        onActivated: window.view = "library"
+        enabled: window.openGameId !== ""
+        onActivated: window.openGameId = ""
+    }
+    Shortcut {
+        sequences: ["Ctrl+Tab", "Ctrl+PgDown"]
+        onActivated: window.stepTab(1)
+    }
+    Shortcut {
+        sequences: ["Ctrl+Shift+Tab", "Ctrl+PgUp"]
+        onActivated: window.stepTab(-1)
     }
 }
