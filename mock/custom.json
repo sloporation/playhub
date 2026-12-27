@@ -1,0 +1,47 @@
+[
+  {
+    "id": "starlance-97",
+    "title": "Starlance '97",
+    "description": "The original CD release, running in its own Wine setup with the old display mode forced on.",
+    "artwork": "starlance-97",
+    "runner": "Wine 9.0, prefix \"starlance\"",
+    "command": "~/Games/starlance/STARLANCE.EXE",
+    "installed": true,
+    "minutesPlayed": 845,
+    "daysSincePlayed": 1
+  },
+  {
+    "id": "courier",
+    "title": "Courier",
+    "description": "A bike courier game started through Proton, outside Steam.",
+    "artwork": "courier",
+    "runner": "Proton 9.0, prefix \"courier\"",
+    "command": "~/Games/courier/Courier.exe",
+    "installed": true,
+    "minutesPlayed": 390,
+    "daysSincePlayed": 6
+  },
+  {
+    "id": "dust-court",
+    "title": "Dust Court",
+    "description": "A fan-made streetball game with a script that sets up its controllers first.",
+    "artwork": "dust-court",
+    "runner": "Bash script",
+    "command": "~/Games/dust-court/start.sh",
+    "installed": true,
+    "minutesPlayed": 152,
+    "daysSincePlayed": 13,
+    "titleAtBottom": true
+  },
+  {
+    "id": "block-yard",
+    "title": "Block Yard",
+    "description": "A falling-block puzzle built from source.",
+    "artwork": "block-yard",
+    "runner": "Native Linux program",
+    "command": "~/Games/block-yard/block-yard",
+    "installed": true,
+    "minutesPlayed": 1980,
+    "daysSincePlayed": 3
+  }
+]
