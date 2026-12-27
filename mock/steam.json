@@ -1,0 +1,123 @@
+[
+  {
+    "id": "hollow-tide",
+    "title": "Hollow Tide",
+    "description": "Keep the last lighthouse burning on a coast that floods a little higher every night. Repair the lamp, trade with passing boats, and work out who keeps ringing the bell.",
+    "artwork": "hollow-tide",
+    "runner": "Steam, Proton 9.0",
+    "command": "steam://rungameid/900101",
+    "installed": true,
+    "minutesPlayed": 2538,
+    "daysSincePlayed": 0,
+    "achievements": {
+      "unlocked": 21,
+      "total": 34
+    },
+    "titleAtBottom": true
+  },
+  {
+    "id": "rustbelt-racers",
+    "title": "Rustbelt Racers",
+    "description": "Street racing through shuttered steel towns. Build a car from the scrapyard up, then take it back to the highway at sunset.",
+    "artwork": "rustbelt-racers",
+    "runner": "Steam, native Linux",
+    "command": "steam://rungameid/900102",
+    "installed": true,
+    "minutesPlayed": 1115,
+    "daysSincePlayed": 4,
+    "achievements": {
+      "unlocked": 12,
+      "total": 40
+    }
+  },
+  {
+    "id": "emberwatch",
+    "title": "Emberwatch",
+    "description": "Hold a watchtower on the side of a waking volcano. Scout by day, defend by night, and leave before the mountain decides for you.",
+    "artwork": "emberwatch",
+    "runner": "Steam, Proton 9.0",
+    "command": "steam://rungameid/900103",
+    "installed": true,
+    "minutesPlayed": 3920,
+    "daysSincePlayed": 9,
+    "achievements": {
+      "unlocked": 48,
+      "total": 52
+    }
+  },
+  {
+    "id": "signal-lost",
+    "title": "Signal Lost",
+    "description": "You run the only listening station in orbit of a ringed planet. Something has started answering.",
+    "artwork": "signal-lost",
+    "runner": "Steam, Proton Experimental",
+    "command": "steam://rungameid/900104",
+    "installed": true,
+    "minutesPlayed": 264,
+    "daysSincePlayed": 2,
+    "achievements": {
+      "unlocked": 3,
+      "total": 18
+    }
+  },
+  {
+    "id": "mossgrove",
+    "title": "Mossgrove",
+    "description": "A slow, gentle village game set under very large mushrooms.",
+    "artwork": "mossgrove",
+    "runner": "Steam, native Linux",
+    "command": "steam://rungameid/900105",
+    "installed": true,
+    "minutesPlayed": 6410,
+    "daysSincePlayed": 21,
+    "achievements": {
+      "unlocked": 60,
+      "total": 60
+    }
+  },
+  {
+    "id": "kilo-foxtrot",
+    "title": "Kilo Foxtrot",
+    "description": "Plan a helicopter rescue on a paper map, then fly it exactly as well as you planned it.",
+    "artwork": "kilo-foxtrot",
+    "runner": "Steam, Proton 9.0",
+    "command": "steam://rungameid/900106",
+    "installed": false,
+    "minutesPlayed": 730,
+    "daysSincePlayed": 140,
+    "achievements": {
+      "unlocked": 9,
+      "total": 45
+    }
+  },
+  {
+    "id": "tin-parade",
+    "title": "Tin Parade",
+    "description": "A rhythm game about keeping a clockwork marching band in step.",
+    "artwork": "tin-parade",
+    "runner": "Steam, native Linux",
+    "command": "steam://rungameid/900107",
+    "installed": false,
+    "minutesPlayed": 0,
+    "achievements": {
+      "unlocked": 0,
+      "total": 25
+    }
+  },
+  {
+    "id": "nine-floors-down",
+    "title": "Nine Floors Down",
+    "description": "A dungeon crawler where every floor is smaller than the last.",
+    "artwork": "nine-floors-down",
+    "runner": "Steam, Proton 9.0",
+    "command": "steam://rungameid/900108",
+    "installed": false,
+    "minutesPlayed": 95,
+    "daysSincePlayed": 310,
+    "achievements": {
+      "unlocked": 2,
+      "total": 30
+    },
+    "titleAtBottom": true
+  }
+]
